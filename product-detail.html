@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details | MOLDIFY — Smart Kitchenware. Better Living.</title>
+  <meta name="description" content="Explore high-resolution product photography, 360° interactive product views, detailed specifications, and wholesale pricing for MOLDIFY kitchen essentials." />
+  
+  <link rel="icon" type="image/jpeg" href="moldify_logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandNavy: '#071F4F',
+            brandNavyDark: '#061B43',
+            brandNavyLight: '#11357A',
+            brandOrange: '#FF6900',
+            brandOrangeHover: '#E85E00',
+            brandOrangeLight: '#FFF2E6',
+            brandBorder: '#E2E8F0',
+            brandBg: '#F7F8FA',
+          },
+          fontFamily: {
+            heading: ['Outfit', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    /* 360 Viewer & 3D Stage Styles */
+    .viewer-stage {
+      perspective: 1200px;
+      touch-action: none;
+      user-select: none;
+    }
+    .product-3d-wrap {
+      transform-style: preserve-3d;
+      transition: transform 0.12s ease-out;
+    }
+    .product-shadow {
+      background: radial-gradient(ellipse at center, rgba(7, 31, 79, 0.22) 0%, rgba(7, 31, 79, 0.06) 50%, transparent 75%);
+      transition: all 0.2s ease-out;
+    }
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatGentle 4.5s ease-in-out infinite;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.15); opacity: 0.3; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+    .pulse-ring {
+      animation: pulseRing 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    .dropdown-menu {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .group:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-[#F7F8FA] text-slate-800 antialiased selection:bg-[#FF6900]/20 selection:text-[#071F4F] min-h-screen flex flex-col justify-between">
+
+  <!-- ============================================================== -->
+  <!-- 1. TOP DARK NAVY ANNOUNCEMENT BAR                              -->
+  <!-- ============================================================== -->
+  <!-- ============================================================== -->
+  <!-- 1. TOP DARK NAVY ANNOUNCEMENT BAR                              -->
+  <!-- ============================================================== -->
+  <!-- ============================================================== -->
+  <!-- 1. TOP DARK NAVY ANNOUNCEMENT BAR                              -->
+  <!-- ============================================================== -->
+  <!-- ============================================================== -->
+  <!-- 1. TOP DARK NAVY ANNOUNCEMENT BAR                              -->
+  <!-- ============================================================== -->
+  <div class="bg-[#061B43] text-white text-xs py-2.5 px-4 sm:px-6 lg:px-8 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2.5">
+      <!-- Left Notice -->
+      <div class="flex items-center gap-2 text-slate-300 font-medium text-center md:text-left text-[11px] sm:text-xs">
+        <i class="fa-solid fa-industry text-[#FF6900] animate-pulse"></i>
+        <span>Kitchenware Manufacturing &amp; Trading | All India Wholesale, Bulk &amp; Retail Supply</span>
+      </div>
+      <!-- Right Links -->
+      <div class="flex items-center gap-4 sm:gap-6 text-slate-300 text-[11px] sm:text-xs">
+        <a href="https://maps.google.com/?q=22.2343,70.7979" target="_blank" rel="noopener noreferrer" class="hover:text-[#FF6900] transition flex items-center gap-1.5">
+          <i class="fa-solid fa-location-dot text-[#FF6900]"></i> Find Us
+        </a>
+        <a href="https://instagram.com/bhagya_industries1" target="_blank" class="hover:text-[#FF6900] transition flex items-center gap-1.5">
+          <i class="fa-brands fa-instagram text-[#FF6900]"></i> Instagram
+        </a>
+        <a href="tel:+918758198212" class="hover:text-[#FF6900] transition flex items-center gap-1.5 font-semibold text-white">
+          <i class="fa-solid fa-phone text-[#FF6900]"></i> +91 8758198212
+        </a>
+        <a href="https://wa.me/918758198212?text=Hello%20MOLDIFY,%20I%20am%20interested%20in%20kitchenware%20products." target="_blank" class="text-emerald-400 hover:text-emerald-300 font-bold transition flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- 2. SECOND NAVIGATION HEADER (STICKY WITH WHITE BACKGROUND)     -->
+  <!-- ============================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E2E8F0] shadow-sm transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-3">
+        
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-3 group shrink-0">
+          <img src="moldify_logo.jpg" alt="MOLDIFY" class="h-11 w-auto object-contain transition group-hover:opacity-90" />
+        </a>
+
+        <!-- Middle Navigation Links (7 Clean Items) -->
+        <nav class="hidden xl:flex items-center gap-5 2xl:gap-7">
+          <a href="index.html" class="text-[11px] 2xl:text-xs font-bold text-slate-700 hover:text-[#FF6900] uppercase tracking-wider whitespace-nowrap transition py-1 nav-hover-line">Home</a>
+          <a href="about.html" class="text-[11px] 2xl:text-xs font-bold text-slate-700 hover:text-[#FF6900] uppercase tracking-wider whitespace-nowrap transition py-1 nav-hover-line">About Us</a>
+          <!-- Categories Mega Menu Dropdown -->
+          <div class="relative group-categories py-5">
+            <a href="categories.html" class="flex items-center gap-1 text-[11px] 2xl:text-xs font-bold uppercase tracking-wider whitespace-nowrap transition py-1 text-slate-700 hover:text-[#FF6900] nav-hover-line">
+              <span>Categories</span>
+              <i class="fa-solid fa-chevron-down text-[9px] text-slate-400 group-categories-hover:text-[#FF6900] transition-transform duration-200"></i>
+            </a>
+            
+            <!-- Mega Menu Panel -->
+            <div class="mega-menu absolute top-full -left-20 w-[640px] bg-white rounded-3xl shadow-2xl border border-slate-100 p-6 z-50">
+              <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
+                <span class="text-xs font-black uppercase tracking-wider text-[#071F4F]">Product Categories Directory</span>
+                <a href="categories.html" class="text-xs font-bold text-[#FF6900] hover:underline flex items-center gap-1">
+                  <span>View All Categories</span>
+                  <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </a>
+              </div>
+              <div class="grid grid-cols-2 gap-3.5">
+                <!-- Cat 1 -->
+                <a href="products.html?cat=Kitchen%20Storage" class="flex items-center gap-3.5 p-2.5 rounded-2xl hover:bg-orange-50/70 border border-slate-100 hover:border-orange-200 transition group">
+                  <img src="extracted_images/product_01.png" alt="Kitchen Storage" class="w-14 h-14 object-contain rounded-xl bg-slate-50 p-1 group-hover:scale-105 transition" />
+                  <div>
+                    <h5 class="text-xs font-bold text-[#071F4F] group-hover:text-[#FF6900] transition">Kitchen Storage</h5>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Airtight jars, modular boxes</p>
+                  </div>
+                </a>
+                <!-- Cat 2 -->
+                <a href="products.html?cat=Lunch%20Boxes" class="flex items-center gap-3.5 p-2.5 rounded-2xl hover:bg-orange-50/70 border border-slate-100 hover:border-orange-200 transition group">
+                  <img src="extracted_images/product_06.png" alt="Lunch Boxes" class="w-14 h-14 object-contain rounded-xl bg-slate-50 p-1 group-hover:scale-105 transition" />
+                  <div>
+                    <h5 class="text-xs font-bold text-[#071F4F] group-hover:text-[#FF6900] transition">Lunch Boxes</h5>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Bento sets, insulated tumblers</p>
+                  </div>
+                </a>
+                <!-- Cat 3 -->
+                <a href="products.html?cat=Kitchen%20Tools" class="flex items-center gap-3.5 p-2.5 rounded-2xl hover:bg-orange-50/70 border border-slate-100 hover:border-orange-200 transition group">
+                  <img src="extracted_images/product_09.png" alt="Kitchen Tools" class="w-14 h-14 object-contain rounded-xl bg-slate-50 p-1 group-hover:scale-105 transition" />
+                  <div>
+                    <h5 class="text-xs font-bold text-[#071F4F] group-hover:text-[#FF6900] transition">Kitchen Tools</h5>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Multipurpose slicers &amp; cutters</p>
+                  </div>
+                </a>
+                <!-- Cat 4 -->
+                <a href="products.html?cat=Home%20Living" class="flex items-center gap-3.5 p-2.5 rounded-2xl hover:bg-orange-50/70 border border-slate-100 hover:border-orange-200 transition group">
+                  <img src="extracted_images/product_12.png" alt="Home Living" class="w-14 h-14 object-contain rounded-xl bg-slate-50 p-1 group-hover:scale-105 transition" />
+                  <div>
+                    <h5 class="text-xs font-bold text-[#071F4F] group-hover:text-[#FF6900] transition">Home Living</h5>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Wall hooks, dispensers &amp; organizers</p>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+          <a href="products.html" class="text-[11px] 2xl:text-xs font-extrabold text-[#FF6900] border-b-2 border-[#FF6900] pb-1 uppercase tracking-wider whitespace-nowrap transition">All Products</a>
+          <a href="manufacturing.html" class="text-[11px] 2xl:text-xs font-bold text-slate-700 hover:text-[#FF6900] uppercase tracking-wider whitespace-nowrap transition py-1 nav-hover-line">Manufacturing</a>
+          <a href="become-a-dealer.html" class="text-[11px] 2xl:text-xs font-bold text-slate-700 hover:text-[#FF6900] uppercase tracking-wider whitespace-nowrap transition py-1 nav-hover-line">Become a Dealer</a>
+          <a href="contact.html" class="text-[11px] 2xl:text-xs font-bold text-slate-700 hover:text-[#FF6900] uppercase tracking-wider whitespace-nowrap transition py-1 nav-hover-line">Contact Us</a>
+        </nav>
+
+        <!-- Right Action Elements -->
+        <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+          <!-- Instagram Icon Button -->
+          <a href="https://instagram.com/bhagya_industries1" target="_blank" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-orange-50 flex items-center justify-center text-slate-700 hover:text-[#FF6900] transition border border-slate-200/60" title="Instagram">
+            <i class="fa-brands fa-instagram text-sm"></i>
+          </a>
+
+          <!-- Quote Button with Notification Counter -->
+          <a href="cart.html" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#071F4F] font-bold text-xs transition border border-slate-200/80" title="View Quote Cart">
+            <i class="fa-solid fa-file-invoice text-sm text-[#071F4F]"></i>
+            <span class="hidden sm:inline font-heading font-bold">Quote</span>
+            <span id="navQuoteBadge" class="quote-badge absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-[#FF6900] text-white text-[10px] font-black flex items-center justify-center shadow-sm">0</span>
+          </a>
+
+          <!-- Mobile Hamburger Toggle Button -->
+          <button onclick="toggleMobileMenu()" class="xl:hidden w-10 h-10 rounded-xl bg-slate-100 text-[#071F4F] hover:bg-slate-200 flex items-center justify-center transition focus:outline-none" aria-label="Toggle Menu">
+            <i class="fa-solid fa-bars text-base"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden xl:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2.5 shadow-lg">
+      <div class="grid grid-cols-2 gap-2 pb-2 border-b border-slate-100">
+        <a href="index.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-50">Home</a>
+        <a href="about.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-50">About Us</a>
+        <a href="categories.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-50">Categories</a>
+        <a href="products.html" class="px-3 py-2 rounded-lg text-xs font-bold text-[#FF6900] bg-orange-50">All Products</a>
+        <a href="manufacturing.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-50">Manufacturing</a>
+        <a href="become-a-dealer.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-50">Become a Dealer</a>
+        <a href="contact.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-50">Contact Us</a>
+      </div>
+      <div class="flex items-center gap-2 pt-1">
+        <a href="https://wa.me/918758198212?text=Hello%20MOLDIFY" target="_blank" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs flex items-center justify-center gap-2">
+          <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
+        </a>
+        <a href="tel:+918758198212" class="px-4 py-2.5 rounded-xl bg-slate-100 text-[#071F4F] font-bold text-xs flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-phone text-xs"></i> Call
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================== -->
+  <!-- 3. FULL-SIZE PRODUCT SHOWCASE                                  -->
+  <!-- ============================================================== -->
+  <main class="flex-1 w-full max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8">
+    
+    <!-- Clean Breadcrumb -->
+    <nav class="flex items-center gap-2 text-xs font-semibold text-slate-400 mb-5">
+      <a href="index.html" class="hover:text-[#FF6900] transition">Home</a>
+      <span>/</span>
+      <a href="products.html" class="hover:text-[#FF6900] transition">Products</a>
+      <span>/</span>
+      <span id="breadcrumbProductName" class="text-[#071F4F] truncate max-w-[200px] sm:max-w-xs font-bold">Product Details</span>
+    </nav>
+
+    <!-- Master Showcase Card -->
+    <div id="productDetailContainer" class="bg-white rounded-3xl border border-[#E2E8F0] shadow-xl shadow-slate-200/50 overflow-hidden mb-12">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[640px]">
+        
+        <!-- ========================================================== -->
+        <!-- LEFT COLUMN: FULL-SIZE 360° & IMAGE GALLERY SHOWCASE (7 cols)-->
+        <!-- ========================================================== -->
+        <div class="lg:col-span-7 bg-gradient-to-b from-[#F8FAFC] via-[#F1F5F9] to-[#E2E8F0]/40 p-4 sm:p-6 lg:p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#E2E8F0] relative overflow-hidden">
+          
+          <!-- Ambient Lighting Effect -->
+          <div class="absolute -top-32 -left-32 w-80 h-80 bg-[#FF6900]/10 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-32 -right-32 w-80 h-80 bg-[#071F4F]/10 rounded-full blur-3xl pointer-events-none"></div>
+
+          <!-- Top Toolbar: Mode Badge + Interactive Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-3 relative z-20 mb-3">
+            
+            <!-- Left Badges -->
+            <div class="flex items-center gap-2">
+              <!-- 360 View Indicator -->
+              <span id="badge360" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-[#FF6900] text-white shadow-md shadow-orange-500/20">
+                <i class="fa-solid fa-arrows-rotate animate-spin" style="animation-duration: 8s;"></i>
+                <span>360° VIEW</span>
+              </span>
+
+              <!-- Model Code -->
+              <span id="detailCode" class="text-[11px] font-black font-heading px-2.5 py-1 rounded-lg bg-[#071F4F] text-white tracking-wider">
+                MLD-15
+              </span>
+
+              <!-- Badge (New Launch / Best Seller) -->
+              <span id="detailBadge" class="text-[10px] font-black px-2.5 py-1 rounded-lg bg-orange-100 text-[#FF6900] border border-orange-200 uppercase tracking-wide">
+                NEW LAUNCH
+              </span>
+            </div>
+
+            <!-- Right Interactive Tools: Zoom In, Zoom Out, Auto-Rotate Toggle, Fullscreen -->
+            <div class="flex items-center gap-1.5 bg-white/90 backdrop-blur-md p-1 rounded-xl border border-slate-200/80 shadow-sm">
+              <!-- Zoom In -->
+              <button onclick="adjustViewerZoom(0.2)" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-700 flex items-center justify-center transition text-xs" title="Zoom In (+)">
+                <i class="fa-solid fa-magnifying-glass-plus"></i>
+              </button>
+              <!-- Zoom Out -->
+              <button onclick="adjustViewerZoom(-0.2)" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-700 flex items-center justify-center transition text-xs" title="Zoom Out (-)">
+                <i class="fa-solid fa-magnifying-glass-minus"></i>
+              </button>
+              <!-- Auto-Rotate Toggle -->
+              <button id="toggleAutoRotateBtn" onclick="toggleAutoRotate()" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-[#FF6900] flex items-center justify-center transition text-xs" title="Toggle Auto-Rotation">
+                <i class="fa-solid fa-play" id="rotateIcon"></i>
+              </button>
+              <!-- Reset View -->
+              <button onclick="resetViewerView()" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-700 flex items-center justify-center transition text-xs" title="Reset 360° Position">
+                <i class="fa-solid fa-arrow-rotate-left"></i>
+              </button>
+              <!-- Fullscreen Lightbox -->
+              <button onclick="openFullscreenViewer()" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-700 flex items-center justify-center transition text-xs" title="Full Screen View">
+                <i class="fa-solid fa-expand"></i>
+              </button>
+            </div>
+
+          </div>
+
+          <!-- ======================================================== -->
+          <!-- 3D ROTATING PRODUCT STAGE                                -->
+          <!-- ======================================================== -->
+          <div id="viewerStage" class="viewer-stage flex-1 flex flex-col items-center justify-center relative min-h-[380px] sm:min-h-[460px] cursor-grab active:cursor-grabbing select-none py-4">
+            
+            <!-- 3D Transform Product Wrapper -->
+            <div id="product3dWrap" class="product-3d-wrap relative flex items-center justify-center w-full h-full max-h-[460px] animate-float">
+              
+              <!-- Main Product Image -->
+              <img 
+                id="detailMainImage" 
+                src="extracted_images/product_new_launch_1.jpg" 
+                alt="MOLDIFY Product" 
+                class="max-h-[380px] sm:max-h-[440px] w-auto max-w-full object-contain pointer-events-none drop-shadow-2xl transition-all duration-150 will-change-transform"
+              />
+
+            </div>
+
+            <!-- Dynamic 3D Floor Shadow -->
+            <div id="productFloorShadow" class="product-shadow w-4/5 max-w-[340px] h-8 rounded-full -mt-2 pointer-events-none"></div>
+
+            <!-- Floating 360 Drag Helper Instruction -->
+            <div id="dragHint" class="absolute bottom-2 bg-white/95 backdrop-blur-md border border-slate-200/90 text-[#071F4F] px-3.5 py-1.5 rounded-full shadow-lg flex items-center gap-2 text-[11px] font-bold tracking-wide pointer-events-none transition-opacity duration-300">
+              <i class="fa-solid fa-hand-pointer text-[#FF6900] animate-bounce"></i>
+              <span>DRAG TO ROTATE 360°</span>
+              <span class="text-slate-300">|</span>
+              <span class="text-slate-500 font-medium">Scroll to Zoom</span>
+            </div>
+
+          </div>
+
+          <!-- ======================================================== -->
+          <!-- THUMBNAIL GALLERY ROW                                    -->
+          <!-- ======================================================== -->
+          <div class="mt-4 pt-3 border-t border-slate-200/70 relative z-20">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                <i class="fa-solid fa-images text-[#FF6900]"></i> Available Angles &amp; Colors
+              </span>
+              <span id="zoomLevelIndicator" class="text-[10px] font-black text-slate-400 bg-white px-2 py-0.5 rounded-md border border-slate-200">
+                100% Zoom
+              </span>
+            </div>
+            
+            <div id="detailGalleryThumbnails" class="flex items-center gap-2.5 overflow-x-auto pb-1.5 scrollbar-thin">
+              <!-- Dynamically populated by app.js / loadProductDetailPage() -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ========================================================== -->
+        <!-- RIGHT COLUMN: PRODUCT INFORMATION & COMMERCE ACTIONS (5 cols)-->
+        <!-- ========================================================== -->
+        <div class="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between bg-white">
+          
+          <div>
+            
+            <!-- Category and Wishlist Header -->
+            <div class="flex items-center justify-between gap-3 mb-2.5">
+              <a id="detailCategory" href="products.html?cat=Lunch%20Boxes" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold text-[#FF6900] bg-[#FFF2E6] hover:bg-orange-100 transition">
+                <i class="fa-solid fa-layer-group text-[10px]"></i>
+                <span>Lunch Boxes</span>
+              </a>
+
+              <!-- Wishlist Toggle -->
+              <button id="detailWishlistBtn" class="p-2.5 rounded-full bg-slate-50 hover:bg-rose-50 text-slate-400 hover:text-rose-500 transition border border-slate-200/60" title="Add to Wishlist">
+                <i class="fa-regular fa-heart text-base"></i>
+              </button>
+            </div>
+
+            <!-- Product Title -->
+            <h1 id="detailTitle" class="text-2xl sm:text-3xl lg:text-4xl font-black font-heading text-[#071F4F] tracking-tight mb-2.5 leading-snug">
+              Insulated Sanrio Character Tumbler Mug with Straw &amp; Handle
+            </h1>
+
+            <!-- Highlight Subtitle -->
+            <p id="detailHighlight" class="text-xs sm:text-sm font-semibold text-[#FF6900] mb-4 flex items-center gap-1.5">
+              <i class="fa-solid fa-sparkles"></i> Double-Wall Vacuum Insulation · 100% BPA Free
+            </p>
+
+            <!-- Price & Wholesale MOQ Badge -->
+            <div class="p-4 rounded-2xl bg-[#F7F8FA] border border-[#E2E8F0] mb-6 flex items-center justify-between flex-wrap gap-3">
+              <div>
+                <span class="block text-[10px] font-black uppercase tracking-wider text-slate-400">Direct Trade Supply</span>
+                <span id="detailPrice" class="text-2xl sm:text-3xl font-black font-heading text-[#071F4F]">
+                  ₹299 <span class="text-xs font-bold text-slate-400 line-through">₹499</span>
+                </span>
+              </div>
+              <div class="text-right">
+                <span id="detailMoq" class="inline-block px-3 py-1 rounded-xl bg-orange-100 text-[#FF6900] font-black text-xs font-heading tracking-wide">
+                  MOQ: 24 Pcs
+                </span>
+                <span id="detailCarton" class="block text-[10px] font-semibold text-slate-400 mt-0.5">
+                  Carton: 48 units / Master Box
+                </span>
+              </div>
+            </div>
+
+            <!-- Product Description -->
+            <div class="mb-6">
+              <h3 class="text-xs font-black uppercase tracking-wider text-[#071F4F] mb-1.5">Description</h3>
+              <p id="detailDescription" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Engineered with high-grade food-safe virgin polymer and 304 food-grade stainless steel interior. Features ergonomic carrying handle, spill-resistant straw mouth, and cute character finish designed for everyday lifestyle hydration.
+              </p>
+            </div>
+
+            <!-- Technical Specifications Grid -->
+            <div class="mb-6">
+              <h3 class="text-xs font-black uppercase tracking-wider text-[#071F4F] mb-2 flex items-center gap-1.5">
+                <i class="fa-solid fa-sliders text-[#FF6900]"></i> Technical Specifications
+              </h3>
+              <div id="detailSpecsList" class="rounded-xl border border-slate-100 divide-y divide-slate-100 bg-slate-50/50 p-2.5">
+                <!-- Dynamically filled by app.js -->
+              </div>
+            </div>
+
+            <!-- Trust Features Row -->
+            <div class="grid grid-cols-2 gap-2.5 mb-6 text-[11px] text-slate-700">
+              <div class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 border border-slate-100">
+                <i class="fa-solid fa-industry text-[#FF6900]"></i>
+                <span class="font-medium">Direct Manufacturer</span>
+              </div>
+              <div class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 border border-slate-100">
+                <i class="fa-solid fa-truck-fast text-[#FF6900]"></i>
+                <span class="font-medium">Pan-India 24-48h</span>
+              </div>
+              <div class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 border border-slate-100">
+                <i class="fa-solid fa-certificate text-[#FF6900]"></i>
+                <span class="font-medium">100% Food-Safe</span>
+              </div>
+              <div class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 border border-slate-100">
+                <i class="fa-solid fa-shield-halved text-[#FF6900]"></i>
+                <span class="font-medium">Virgin Polymer</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ======================================================== -->
+          <!-- ACTION BUTTONS: WHATSAPP, ADD TO QUOTE CART, SHOP NOW    -->
+          <!-- ======================================================== -->
+          <div class="pt-4 border-t border-slate-100 space-y-3">
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- WhatsApp Enquiry Button -->
+              <a 
+                id="detailWhatsAppBtn" 
+                href="#" 
+                target="_blank" 
+                class="py-4 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-heading font-extrabold text-xs uppercase tracking-wider transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 active:scale-[0.98]"
+              >
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span>Enquire on WhatsApp</span>
+              </a>
+
+              <!-- Add to Quote Cart Button -->
+              <button 
+                onclick="addModalItemToQuote()" 
+                class="py-4 px-5 rounded-2xl bg-[#071F4F] hover:bg-[#FF6900] text-white font-heading font-extrabold text-xs uppercase tracking-wider transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 active:scale-[0.98]"
+              >
+                <i class="fa-solid fa-cart-plus text-sm"></i>
+                <span>Add to Quote Cart</span>
+              </button>
+            </div>
+
+            <!-- Wholesale Trade Partnership Link -->
+            <div class="text-center pt-1">
+              <a href="become-a-dealer.html" class="text-xs font-bold text-[#FF6900] hover:underline inline-flex items-center gap-1.5">
+                <i class="fa-solid fa-handshake"></i>
+                <span>Want to distribute or sell MOLDIFY in your city? Apply as a Dealer &rarr;</span>
+              </a>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- 4. RELATED PRODUCTS SECTION                                    -->
+    <!-- ============================================================== -->
+    <div class="mb-14">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <span class="text-xs font-bold text-[#FF6900] uppercase tracking-widest">Recommended Products</span>
+          <h2 class="text-xl sm:text-2xl font-black font-heading text-[#071F4F]">Related Kitchenware Essentials</h2>
+        </div>
+        <a href="products.html" class="text-xs font-extrabold text-[#FF6900] hover:text-[#E85E00] flex items-center gap-1 uppercase tracking-wider">
+          <span>View All</span>
+          <i class="fa-solid fa-arrow-right text-[10px]"></i>
+        </a>
+      </div>
+      
+      <div id="detailRelatedProducts" class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+        <!-- Populated by loadProductDetailPage() in app.js -->
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ============================================================== -->
+  <!-- 5. FULL-SCREEN LIGHTBOX MODAL                                  -->
+  <!-- ============================================================== -->
+  <div id="fullscreenLightbox" class="fixed inset-0 z-50 bg-[#071F4F]/95 backdrop-blur-xl hidden flex-col items-center justify-center p-4">
+    <!-- Close Button -->
+    <button onclick="closeFullscreenViewer()" class="absolute top-6 right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-lg transition">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    
+    <!-- Lightbox Image Wrapper -->
+    <div class="relative max-w-4xl max-h-[85vh] flex items-center justify-center">
+      <img id="lightboxImage" src="" alt="Full Screen Product View" class="max-h-[80vh] max-w-full object-contain rounded-2xl drop-shadow-2xl" />
+    </div>
+
+    <!-- Indicator -->
+    <p class="text-slate-300 text-xs mt-4 font-semibold">
+      High-Resolution Studio Product Capture · MOLDIFY
+    </p>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- 6. FOOTER                                                      -->
+  <!-- ============================================================== -->
+    <!-- ============================================================== -->
+  <!-- FOOTER (EXACT MATCH TO REFERENCE DESIGN)                       -->
+  <!-- ============================================================== -->
+    <!-- ============================================================== -->
+  <!-- FOOTER (EXACT MATCH TO REFERENCE DESIGN)                       -->
+  <!-- ============================================================== -->
+    <!-- ============================================================== -->
+  <!-- FOOTER (EXACT MATCH TO REFERENCE DESIGN)                       -->
+  <!-- ============================================================== -->
+    <!-- ============================================================== -->
+  <!-- FOOTER (EXACT MATCH TO REFERENCE DESIGN)                       -->
+  <!-- ============================================================== -->
+  <footer class="bg-[#071F4F] text-white pt-14 pb-8 border-t-4 border-[#FF6900]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- 4 Columns Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-12">
+        
+        <!-- Column 1: Brand & Bio (4 cols) -->
+        <div class="lg:col-span-4">
+          <!-- Logo Card -->
+          <div class="inline-block bg-white rounded-2xl p-2.5 mb-5 shadow-sm">
+            <img src="moldify_logo.jpg" alt="MOLDIFY" class="h-10 w-auto object-contain" />
+          </div>
+
+          <p class="text-xs text-slate-300 leading-relaxed mb-6 max-w-sm">
+            MOLDIFY is an Indian kitchenware manufacturing, wholesale, trading, and retail supply brand delivering practical storage containers, lunch boxes, spice organizers, and everyday home essentials across India.
+          </p>
+
+          <!-- Buttons -->
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <a href="https://wa.me/918758198212?text=Hello%20MOLDIFY,%20I%20am%20interested%20in%20kitchenware%20products." target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition shadow-sm">
+                <i class="fa-brands fa-whatsapp text-sm"></i>
+                <span>WhatsApp</span>
+              </a>
+
+              <a href="https://instagram.com/bhagya_industries1" target="_blank" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white font-medium text-xs transition border border-white/10">
+                <i class="fa-brands fa-instagram text-sm text-[#FF6900]"></i>
+                <span>@bhagya_industries1</span>
+              </a>
+            </div>
+
+            <div>
+              <a href="tel:+918758198212" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs transition border border-white/10">
+                <i class="fa-solid fa-phone text-xs text-[#FF6900]"></i>
+                <span>Call Now</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2: Company Links (2 cols) -->
+        <div class="lg:col-span-2">
+          <h4 class="font-heading font-extrabold text-white text-sm tracking-wide mb-1">Company Links</h4>
+          <span class="w-8 h-0.5 bg-[#FF6900] block mb-4 rounded-full"></span>
+
+          <ul class="space-y-2.5 text-xs text-slate-300">
+            <li><a href="index.html" class="hover:text-[#FF6900] transition">Home</a></li>
+            <li><a href="about.html" class="hover:text-[#FF6900] transition">About MOLDIFY</a></li>
+            <li><a href="categories.html" class="hover:text-[#FF6900] transition">Categories</a></li>
+            <li><a href="products.html" class="hover:text-[#FF6900] transition">All Products</a></li>
+            <li><a href="manufacturing.html" class="hover:text-[#FF6900] transition">Manufacturing</a></li>
+            <li><a href="become-a-dealer.html" class="hover:text-[#FF6900] transition">Become a Dealer</a></li>
+            <li><a href="contact.html" class="hover:text-[#FF6900] transition">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Product Categories (3 cols) -->
+        <div class="lg:col-span-3">
+          <h4 class="font-heading font-extrabold text-white text-sm tracking-wide mb-1">Product Categories</h4>
+          <span class="w-8 h-0.5 bg-[#FF6900] block mb-4 rounded-full"></span>
+
+          <ul class="space-y-2.5 text-xs text-slate-300">
+            <li><a href="products.html?cat=Kitchen%20Storage" class="hover:text-[#FF6900] transition">Kitchen Storage</a></li>
+            <li><a href="products.html?cat=Lunch%20Boxes" class="hover:text-[#FF6900] transition">Lunch Boxes &amp; Food Containers</a></li>
+            <li><a href="products.html?cat=Lunch%20Boxes" class="hover:text-[#FF6900] transition">Drinkware &amp; Tumblers</a></li>
+            <li><a href="products.html?cat=Kitchen%20Storage" class="hover:text-[#FF6900] transition">Dry Fruit &amp; Storage Jars</a></li>
+            <li><a href="products.html?cat=Kitchen%20Storage" class="hover:text-[#FF6900] transition">Spice &amp; Masala Storage</a></li>
+            <li><a href="products.html?cat=Kitchen%20Tools" class="hover:text-[#FF6900] transition">Kitchen Accessories</a></li>
+            <li><a href="products.html?cat=Home%20Living" class="hover:text-[#FF6900] transition">Home Organization</a></li>
+            <li><a href="products.html?cat=Home%20Living" class="hover:text-[#FF6900] transition">Bathroom &amp; Home Utility</a></li>
+            <li><a href="products.html?cat=Home%20Living" class="hover:text-[#FF6900] transition">Home &amp; Lifestyle</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Contact & Location (3 cols) -->
+        <div class="lg:col-span-3">
+          <h4 class="font-heading font-extrabold text-white text-sm tracking-wide mb-1">Contact &amp; Location</h4>
+          <span class="w-8 h-0.5 bg-[#FF6900] block mb-4 rounded-full"></span>
+
+          <div class="space-y-4 text-xs">
+            <div>
+              <span class="block text-slate-400 font-medium">Phone / WhatsApp:</span>
+              <a href="tel:+918758198212" class="text-sm font-bold text-[#FF6900] hover:underline block mt-0.5 font-heading">
+                +91 8758198212
+              </a>
+            </div>
+
+            <div>
+              <span class="block text-slate-400 font-medium">Instagram:</span>
+              <a href="https://instagram.com/bhagya_industries1" target="_blank" class="text-xs font-semibold text-slate-200 hover:text-[#FF6900] block mt-0.5">
+                @bhagya_industries1
+              </a>
+            </div>
+
+            <!-- Official Google Maps Location Card -->
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-4 shadow-sm backdrop-blur-sm">
+              <div class="flex items-center gap-2 text-xs font-bold text-white mb-1">
+                <i class="fa-solid fa-location-dot text-[#FF6900]"></i>
+                <span>Official Google Maps Location</span>
+              </div>
+              <p class="text-[11px] text-slate-400 mb-3 leading-relaxed">
+                Verified Location Pin &bull; 22.2343&deg; N, 70.7979&deg; E
+              </p>
+              <a href="https://maps.google.com/?q=22.2343,70.7979" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-[#FF6900] hover:bg-[#E85E00] text-white font-heading font-extrabold text-xs uppercase tracking-wider transition shadow-sm hover:shadow flex items-center justify-center gap-2">
+                <i class="fa-solid fa-location-arrow text-xs"></i>
+                <span>Get Directions</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Copyright Strip -->
+      <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
+        <p>&copy; 2026 MOLDIFY. All rights reserved. Precision kitchenware &amp; everyday living solutions.</p>
+        <p>Kitchenware Manufacturing &amp; Wholesale Supply &middot; Pan-India Dispatch</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="moldifyToast" class="fixed bottom-6 right-6 z-50 hidden px-4 py-3 rounded-2xl bg-[#071F4F] text-white text-xs font-semibold shadow-2xl flex items-center gap-2 transition-all">
+    <i class="fa-solid fa-check-circle text-[#FF6900]"></i>
+    <span id="toastMessage">Action completed</span>
+  </div>
+
+  <!-- App Core JS -->
+  <script src="app.js"></script>
+
+  <!-- ============================================================== -->
+  <!-- 7. ADVANCED 360° VIEWER & IMAGE SEQUENCE ENGINE                -->
+  <!-- ============================================================== -->
+  <script>
+    // 360 Viewer State
+    let viewerRotation = 0;
+    let viewerTilt = 0;
+    let viewerZoom = 1.0;
+    let isDragging = false;
+    let startX = 0;
+    let startY = 0;
+    let isAutoRotating = false;
+    let autoRotateTimer = null;
+    let autoRotateAnimationFrame = null;
+    let galleryImages = [];
+    let currentImageIndex = 0;
+
+    // Mobile Menu Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    // Initialize 360 Viewer on DOM Load
+    document.addEventListener('DOMContentLoaded', () => {
+      init360Viewer();
+    });
+
+    function init360Viewer() {
+      const stage = document.getElementById('viewerStage');
+      if (!stage) return;
+
+      // Extract available gallery images for current product
+      setTimeout(() => {
+        const thumbBtns = document.querySelectorAll('.detail-thumb-btn img');
+        galleryImages = Array.from(thumbBtns).map(img => img.src);
+        if (galleryImages.length === 0) {
+          const mainImg = document.getElementById('detailMainImage');
+          if (mainImg && mainImg.src) galleryImages.push(mainImg.src);
+        }
+      }, 300);
+
+      // Mouse drag handlers
+      stage.addEventListener('mousedown', handlePointerDown);
+      window.addEventListener('mousemove', handlePointerMove);
+      window.addEventListener('mouseup', handlePointerUp);
+
+      // Touch drag handlers
+      stage.addEventListener('touchstart', handleTouchStart, { passive: false });
+      window.addEventListener('touchmove', handleTouchMove, { passive: false });
+      window.addEventListener('touchend', handleTouchEnd);
+
+      // Mouse Wheel Zoom
+      stage.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const delta = e.deltaY < 0 ? 0.15 : -0.15;
+        adjustViewerZoom(delta);
+      }, { passive: false });
+
+      // Start gentle auto-rotation after 1s
+      setTimeout(() => {
+        startAutoRotate();
+      }, 1000);
+    }
+
+    function handlePointerDown(e) {
+      if (e.button !== 0) return; // Left click only
+      isDragging = true;
+      startX = e.clientX;
+      startY = e.clientY;
+      pauseAutoRotate();
+      hideDragHint();
+    }
+
+    function handlePointerMove(e) {
+      if (!isDragging) {
+        // Subtle cursor parallax effect
+        handleParallax(e);
+        return;
+      }
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      startX = e.clientX;
+      startY = e.clientY;
+
+      updateRotation(dx, dy);
+    }
+
+    function handlePointerUp() {
+      if (isDragging) {
+        isDragging = false;
+        scheduleAutoRotateResume();
+      }
+    }
+
+    function handleTouchStart(e) {
+      if (e.touches.length === 1) {
+        isDragging = true;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        pauseAutoRotate();
+        hideDragHint();
+      }
+    }
+
+    function handleTouchMove(e) {
+      if (!isDragging || e.touches.length !== 1) return;
+      e.preventDefault();
+      const dx = e.touches[0].clientX - startX;
+      const dy = e.touches[0].clientY - startY;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+
+      updateRotation(dx, dy);
+    }
+
+    function handleTouchEnd() {
+      if (isDragging) {
+        isDragging = false;
+        scheduleAutoRotateResume();
+      }
+    }
+
+    function updateRotation(dx, dy) {
+      viewerRotation = (viewerRotation + dx * 0.7) % 360;
+      viewerTilt = Math.max(-12, Math.min(12, viewerTilt - dy * 0.25));
+
+      applyViewerTransforms();
+
+      // Switch multi-angle frames based on 360 degree rotation
+      if (galleryImages.length > 1) {
+        const normalizedAngle = (viewerRotation % 360 + 360) % 360;
+        const index = Math.floor((normalizedAngle / 360) * galleryImages.length);
+        if (index !== currentImageIndex && galleryImages[index]) {
+          currentImageIndex = index;
+          const mainImg = document.getElementById('detailMainImage');
+          if (mainImg) mainImg.src = galleryImages[index];
+
+          // Highlight matching thumbnail
+          const thumbs = document.querySelectorAll('.detail-thumb-btn');
+          thumbs.forEach((t, i) => {
+            if (i === index) {
+              t.classList.add('ring-2', 'ring-[#FF6900]');
+            } else {
+              t.classList.remove('ring-2', 'ring-[#FF6900]');
+            }
+          });
+        }
+      }
+    }
+
+    function applyViewerTransforms() {
+      const wrap = document.getElementById('product3dWrap');
+      const shadow = document.getElementById('productFloorShadow');
+      if (!wrap) return;
+
+      wrap.style.transform = `rotateY(${viewerRotation}deg) rotateX(${viewerTilt}deg) scale(${viewerZoom})`;
+
+      if (shadow) {
+        const shadowScale = Math.max(0.6, 1 - Math.abs(viewerTilt) * 0.02) * viewerZoom;
+        const shadowSkew = -viewerRotation * 0.08;
+        shadow.style.transform = `scale(${shadowScale}) skewX(${shadowSkew}deg)`;
+      }
+    }
+
+    function handleParallax(e) {
+      const stage = document.getElementById('viewerStage');
+      if (!stage) return;
+      const rect = stage.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      
+      const wrap = document.getElementById('product3dWrap');
+      if (wrap && !isAutoRotating) {
+        wrap.style.transform = `rotateY(${viewerRotation + x * 10}deg) rotateX(${viewerTilt - y * 8}deg) scale(${viewerZoom})`;
+      }
+    }
+
+    function adjustViewerZoom(delta) {
+      viewerZoom = Math.max(0.8, Math.min(2.5, viewerZoom + delta));
+      applyViewerTransforms();
+      
+      const indicator = document.getElementById('zoomLevelIndicator');
+      if (indicator) {
+        indicator.innerText = Math.round(viewerZoom * 100) + '% Zoom';
+      }
+    }
+
+    function resetViewerView() {
+      viewerRotation = 0;
+      viewerTilt = 0;
+      viewerZoom = 1.0;
+      applyViewerTransforms();
+      const indicator = document.getElementById('zoomLevelIndicator');
+      if (indicator) indicator.innerText = '100% Zoom';
+    }
+
+    // Auto-Rotation Controller
+    function startAutoRotate() {
+      if (isAutoRotating) return;
+      isAutoRotating = true;
+      const rotateIcon = document.getElementById('rotateIcon');
+      if (rotateIcon) {
+        rotateIcon.className = 'fa-solid fa-pause';
+      }
+
+      function loop() {
+        if (!isAutoRotating) return;
+        updateRotation(0.35, 0);
+        autoRotateAnimationFrame = requestAnimationFrame(loop);
+      }
+      autoRotateAnimationFrame = requestAnimationFrame(loop);
+    }
+
+    function pauseAutoRotate() {
+      isAutoRotating = false;
+      if (autoRotateAnimationFrame) cancelAnimationFrame(autoRotateAnimationFrame);
+      const rotateIcon = document.getElementById('rotateIcon');
+      if (rotateIcon) {
+        rotateIcon.className = 'fa-solid fa-play';
+      }
+    }
+
+    function toggleAutoRotate() {
+      if (isAutoRotating) {
+        pauseAutoRotate();
+      } else {
+        startAutoRotate();
+      }
+    }
+
+    function scheduleAutoRotateResume() {
+      clearTimeout(autoRotateTimer);
+      autoRotateTimer = setTimeout(() => {
+        startAutoRotate();
+      }, 3500);
+    }
+
+    function hideDragHint() {
+      const hint = document.getElementById('dragHint');
+      if (hint) {
+        hint.style.opacity = '0';
+        setTimeout(() => hint.remove(), 400);
+      }
+    }
+
+    // Fullscreen Lightbox
+    function openFullscreenViewer() {
+      const mainImg = document.getElementById('detailMainImage');
+      const lb = document.getElementById('fullscreenLightbox');
+      const lbImg = document.getElementById('lightboxImage');
+      if (mainImg && lb && lbImg) {
+        lbImg.src = mainImg.src;
+        lb.classList.remove('hidden');
+        lb.classList.add('flex');
+      }
+    }
+
+    function closeFullscreenViewer() {
+      const lb = document.getElementById('fullscreenLightbox');
+      if (lb) {
+        lb.classList.add('hidden');
+        lb.classList.remove('flex');
+      }
+    }
+
+    // Close on Escape Key
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeFullscreenViewer();
+    });
+  </script>
+
+</body>
+</html>

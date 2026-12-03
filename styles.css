@@ -1,0 +1,544 @@
+/* MOLDIFY — Next-Generation Luxury Kitchenware Stylesheet */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --brand-navy: #10264B;
+  --brand-navy-dark: #0A1832;
+  --brand-navy-light: #1B3C73;
+  --brand-orange: #FF7100;
+  --brand-orange-hover: #E86600;
+  --brand-orange-light: #FFF2E6;
+  --brand-bg: #F7F8FA;
+  --brand-white: #FFFFFF;
+  --brand-gray-100: #F1F5F9;
+  --brand-gray-200: #E2E8F0;
+  --brand-gray-500: #64748B;
+  --brand-gray-700: #334155;
+  --brand-gray-900: #0F172A;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--brand-gray-900);
+  background-color: var(--brand-white);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6, .font-heading {
+  font-family: 'Outfit', sans-serif;
+}
+
+/* Glassmorphism Navigation */
+.glass-nav-premium {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+/* ============================================================== */
+/* CINEMATIC HORIZONTAL AUTO-SCROLL ADVERTISEMENT SLIDER          */
+/* ============================================================== */
+.ad-slider-container {
+  position: relative;
+  width: 100%;
+  height: 88vh;
+  min-height: 600px;
+  max-height: 840px;
+  overflow: hidden;
+  background: var(--brand-bg);
+}
+
+@media (max-width: 768px) {
+  .ad-slider-container {
+    height: auto;
+    min-height: 660px;
+  }
+}
+
+/* Horizontal slide scroll animations */
+.ad-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(100%);
+  transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.6s ease;
+  display: flex;
+  align-items: center;
+}
+
+.ad-slide.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(0);
+  z-index: 10;
+}
+
+.ad-slide.slide-prev {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-100%);
+  z-index: 5;
+}
+
+.ad-slide.slide-next {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(100%);
+  z-index: 5;
+}
+
+/* Auto-scroll progress line */
+.ad-progress-bar-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(16, 38, 75, 0.08);
+  z-index: 30;
+  overflow: hidden;
+}
+
+.ad-progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--brand-orange), #FFA500);
+  box-shadow: 0 0 8px rgba(255, 113, 0, 0.6);
+  border-radius: 0 2px 2px 0;
+}
+
+/* ============================================================== */
+/* CONTINUOUS AUTO-SCROLLING PRODUCT AD MARQUEE                   */
+/* ============================================================== */
+.ad-marquee-wrapper {
+  overflow: hidden;
+  width: 100%;
+  background: var(--brand-navy);
+  border-top: 1px solid rgba(255, 113, 0, 0.25);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 12px 0;
+  position: relative;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.ad-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: adMarqueeScroll 28s linear infinite;
+}
+
+.ad-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes adMarqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ad-marquee-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+  padding: 6px 18px 6px 8px;
+  margin: 0 10px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.ad-marquee-card:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--brand-orange);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(255, 113, 0, 0.2);
+}
+
+.ad-marquee-card img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  background: #FFFFFF;
+  border-radius: 50%;
+  padding: 3px;
+}
+
+/* Modern Kitchen Background Themes for Ads */
+.ad-bg-kitchen-1 {
+  background: radial-gradient(circle at 75% 40%, rgba(255, 113, 0, 0.08) 0%, transparent 50%),
+              radial-gradient(circle at 20% 80%, rgba(16, 38, 75, 0.04) 0%, transparent 45%),
+              linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 50%, #F1F5F9 100%);
+}
+
+.ad-bg-kitchen-2 {
+  background: radial-gradient(circle at 80% 30%, rgba(59, 130, 246, 0.07) 0%, transparent 50%),
+              radial-gradient(circle at 30% 70%, rgba(255, 113, 0, 0.06) 0%, transparent 40%),
+              linear-gradient(135deg, #F9FAFB 0%, #FFFFFF 50%, #F3F4F6 100%);
+}
+
+.ad-bg-kitchen-3 {
+  background: radial-gradient(circle at 70% 35%, rgba(16, 185, 129, 0.07) 0%, transparent 50%),
+              radial-gradient(circle at 20% 60%, rgba(16, 38, 75, 0.05) 0%, transparent 45%),
+              linear-gradient(135deg, #FFFFFF 0%, #F7F8FA 50%, #EEF2F6 100%);
+}
+
+.ad-bg-kitchen-4 {
+  background: radial-gradient(circle at 80% 40%, rgba(255, 113, 0, 0.09) 0%, transparent 50%),
+              radial-gradient(circle at 25% 75%, rgba(217, 119, 6, 0.06) 0%, transparent 45%),
+              linear-gradient(135deg, #FAFAFA 0%, #F5F5F7 50%, #FFFFFF 100%);
+}
+
+.ad-bg-kitchen-5 {
+  background: radial-gradient(circle at 75% 30%, rgba(16, 38, 75, 0.06) 0%, transparent 50%),
+              radial-gradient(circle at 20% 80%, rgba(255, 113, 0, 0.05) 0%, transparent 45%),
+              linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 50%, #EDF2F7 100%);
+}
+
+/* Slide Content Entrance Animations */
+.ad-slide .slide-badge {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s ease 0.1s, transform 0.5s ease 0.1s;
+}
+
+.ad-slide.active .slide-badge {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ad-slide .slide-headline {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease 0.2s, transform 0.6s ease 0.2s;
+}
+
+.ad-slide.active .slide-headline {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ad-slide .slide-subheadline {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease 0.3s, transform 0.6s ease 0.3s;
+}
+
+.ad-slide.active .slide-subheadline {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ad-slide .slide-ctas {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease 0.4s, transform 0.6s ease 0.4s;
+}
+
+.ad-slide.active .slide-ctas {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ad-slide .slide-image-wrapper {
+  opacity: 0;
+  transform: translateY(24px) scale(0.96);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.25s, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.25s;
+}
+
+.ad-slide.active .slide-image-wrapper {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Floating animation for hero product */
+@keyframes float-hero-cinematic {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float-hero {
+  animation: float-hero-cinematic 5s ease-in-out infinite;
+}
+
+/* Floating micro-spec pills */
+.glass-floating-pill {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 10px 25px -5px rgba(16, 38, 75, 0.08);
+}
+
+/* Slider Controls */
+.slider-arrow-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  color: var(--brand-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 15px rgba(16, 38, 75, 0.06);
+}
+
+.slider-arrow-btn:hover {
+  background: var(--brand-navy);
+  color: var(--brand-white);
+  border-color: var(--brand-navy);
+  transform: scale(1.08);
+  box-shadow: 0 8px 20px rgba(16, 38, 75, 0.15);
+}
+
+/* Slider Progress Bar */
+.slide-indicator-dot {
+  height: 4px;
+  border-radius: 4px;
+  transition: all 0.4s ease;
+  background: rgba(16, 38, 75, 0.15);
+}
+
+.slide-indicator-dot.active {
+  width: 38px;
+  background: var(--brand-orange);
+}
+
+/* ============================================================== */
+/* PRODUCT & CATEGORY CARDS                                       */
+/* ============================================================== */
+.category-card-editorial {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--brand-white);
+  border: 1px solid var(--brand-gray-200);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 20px rgba(16, 38, 75, 0.03);
+}
+
+.category-card-editorial:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px -10px rgba(16, 38, 75, 0.1);
+  border-color: rgba(255, 113, 0, 0.3);
+}
+
+.category-image-box {
+  width: 100%;
+  height: 220px;
+  background: #F8FAFC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow: hidden;
+  position: relative;
+}
+
+.category-image-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-contain: contain;
+  mix-blend-mode: multiply;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.category-card-editorial:hover .category-image-box img {
+  transform: scale(1.08);
+}
+
+/* Minimal Luxury Product Card */
+.product-card-luxury {
+  background: var(--brand-white);
+  border-radius: 20px;
+  padding: 16px;
+  border: 1px solid #EEF2F6;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-col: column;
+  justify-content: space-between;
+  box-shadow: 0 2px 12px rgba(16, 38, 75, 0.03);
+}
+
+.product-card-luxury:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 32px -8px rgba(16, 38, 75, 0.09);
+  border-color: #E2E8F0;
+}
+
+.product-image-container {
+  width: 100%;
+  height: 250px;
+  background: #F9FAFB;
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  border: 1px solid rgba(226, 232, 240, 0.6);
+  margin-bottom: 14px;
+}
+
+.product-image-container img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-card-luxury:hover .product-image-container img {
+  transform: scale(1.06);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F8FAFC;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Loading Screen Animation */
+#pageLoader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+#pageLoader.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@keyframes loader-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loader-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid #F1F5F9;
+  border-top-color: var(--brand-orange);
+  border-radius: 50%;
+  animation: loader-spin 0.8s linear infinite;
+}
+
+/* Print Invoice Styles */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printableQuotation, #printableQuotation * {
+    visibility: visible;
+  }
+  #printableQuotation {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 24px;
+    background: white;
+    color: black;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-delay: -1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    background-attachment: initial !important;
+    scroll-behavior: auto !important;
+    transition-delay: 0s !important;
+    transition-duration: 0s !important;
+  }
+}
+
+/* Mega Menu & Unified Navigation Styling */
+.mega-menu {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+.group-categories:hover .mega-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.nav-hover-line {
+  position: relative;
+}
+.nav-hover-line::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #FF6900;
+  transition: width 0.22s ease-in-out;
+}
+.nav-hover-line:hover::after {
+  width: 100%;
+}

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | MOLDIFY — Precision Kitchenware Manufacturer</title>
+  <meta name="description" content="Learn about MOLDIFY's state-of-the-art polymer manufacturing facility in Gujarat, India, delivering 100% virgin food-safe kitchenware." />
+  
+  <link rel="icon" type="image/jpeg" href="moldify_logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandNavy: '#10264B',
+            brandNavyDark: '#0A1832',
+            brandNavyLight: '#1B3C73',
+            brandOrange: '#FF7100',
+            brandOrangeHover: '#E86600',
+            brandOrangeLight: '#FFF2E6',
+            brandBg: '#F7F8FA',
+          },
+          fontFamily: {
+            heading: ['Outfit', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-brandBg text-slate-800 antialiased selection:bg-brandOrange/20 selection:text-brandNavy min-h-screen flex flex-col justify-between">
+
+  
+  <!-- ============================================================== -->
+  <!-- 1. TOP DARK NAVY ANNOUNCEMENT BAR                              -->
+  <!-- ============================================================== -->
+  <!-- ============================================================== -->
+  <!-- 1. TOP DARK NAVY ANNOUNCEMENT BAR                              -->
+  <!-- ============================================================== -->
+  <!-- ============================================================== -->
+  <!-- 1. TOP DARK NAVY ANNOUNCEMENT BAR                              -->
+  <!-- ============================================================== -->
+  <div class="bg-[#061B43] text-white text-xs py-2.5 px-4 sm:px-6 lg:px-8 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2.5">
+      <!-- Left Notice -->
+      <div class="flex items-center gap-2 text-slate-300 font-medium text-center md:text-left text-[11px] sm:text-xs">
+        <i class="fa-solid fa-industry text-[#FF6900] animate-pulse"></i>
+        <span>Kitchenware Manufacturing &amp; Trading | All India Wholesale, Bulk &amp; Retail Supply</span>
+      </div>
+      <!-- Right Links -->
+      <div class="flex items-center gap-4 sm:gap-6 text-slate-300 text-[11px] sm:text-xs">
+        <a href="https://maps.google.com/?q=22.2343,70.7979" target="_blank" rel="noopener noreferrer" class="hover:text-[#FF6900] transition flex items-center gap-1.5">
+          <i class="fa-solid fa-location-dot text-[#FF6900]"></i> Find Us
+        </a>
+        <a href="https://instagram.com/bhagya_industries1" target="_blank" class="hover:text-[#FF6900] transition flex items-center gap-1.5">
+          <i class="fa-brands fa-instagram text-[#FF6900]"></i> Instagram
+        </a>
+        <a href="tel:+918758198212" class="hover:text-[#FF6900] transition flex items-center gap-1.5 font-semibold text-white">
+          <i class="fa-solid fa-phone text-[#FF6900]"></i> +91 8758198212
+        </a>
+        <a href="https://wa.me/918758198212?text=Hello%20MOLDIFY,%20I%20am%20interested%20in%20kitchenware%20products." target="_blank" class="text-emerald-400 hover:text-emerald-300 font-bold transition flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- 2. SECOND NAVIGATION HEADER (STICKY WITH WHITE BACKGROUND)     -->
+  <!-- ============================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E2E8F0] shadow-sm transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-3">
+        
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-3 group shrink-0">
+          <img src="moldify_logo.jpg" alt="MOLDIFY" class="h-11 w-auto object-contain transition group-hover:opacity-90" />
+        </a>
+
+        <!-- Middle Navigation Links (7 Clean Items) -->
+        <nav class="hidden xl:flex items-center gap-5 2xl:gap-7">
+          <a href="index.html" class="text-[11px] 2xl:text-xs font-bold text-slate-700 hover:text-[#FF6900] uppercase tracking-wider whitespace-nowrap transition py-1 nav-hover-line">Home</a>
+          <a href="about.html" class="text-[11px] 2xl:text-xs font-extrabold text-[#FF6900] border-b-2 border-[#FF6900] pb-1 uppercase tracking-wider whitespace-nowrap transition">About Us</a>
+          <!-- Categories Mega Menu Dropdown -->
+          <div class="relative group-categories py-5">
+            <a href="categories.html" class="flex items-center gap-1 text-[11px] 2xl:text-xs font-bold uppercase tracking-wider whitespace-nowrap transition py-1 text-slate-700 hover:text-[#FF6900] nav-hover-line">
+              <span>Categories</span>
+              <i class="fa-solid fa-chevron-down text-[9px] text-slate-400 group-categories-hover:text-[#FF6900] transition-transform duration-200"></i>
+            </a>
+            
+            <!-- Mega Menu Panel -->
+            <div class="mega-menu absolute top-full -left-20 w-[640px] bg-white rounded-3xl shadow-2xl border border-slate-100 p-6 z-50">
+              <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
+                <span class="text-xs font-black uppercase tracking-wider text-[#071F4F]">Product Categories Directory</span>
+                <a href="categories.html" class="text-xs font-bold text-[#FF6900] hover:underline flex items-center gap-1">
+                  <span>View All Categories</span>
+                  <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </a>
+              </div>
+              <div class="grid grid-cols-2 gap-3.5">
+                <!-- Cat 1 -->
+                <a href="products.html?cat=Kitchen%20Storage" class="flex items-center gap-3.5 p-2.5 rounded-2xl hover:bg-orange-50/70 border border-slate-100 hover:border-orange-200 transition group">
+                  <img src="extracted_images/product_01.png" alt="Kitchen Storage" class="w-14 h-14 object-contain rounded-xl bg-slate-50 p-1 group-hover:scale-105 transition" />
+                  <div>
+                    <h5 class="text-xs font-bold text-[#071F4F] group-hover:text-[#FF6900] transition">Kitchen Storage</h5>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Airtight jars, modular boxes</p>
+                  </div>
+                </a>
+                <!-- Cat 2 -->
+                <a href="products.html?cat=Lunch%20Boxes" class="flex items-center gap-3.5 p-2.5 rounded-2xl hover:bg-orange-50/70 border border-slate-100 hover:border-orange-200 transition group">
+                  <img src="extracted_images/product_06.png" alt="Lunch Boxes" class="w-14 h-14 object-contain rounded-xl bg-slate-50 p-1 group-hover:scale-105 transition" />
+                  <div>
+                    <h5 class="text-xs font-bold text-[#071F4F] group-hover:text-[#FF6900] transition">Lunch Boxes</h5>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Bento sets, insulated tumblers</p>
+                  </div>
+                </a>
+                <!-- Cat 3 -->
+                <a href="products.html?cat=Kitchen%20Tools" class="flex items-center gap-3.5 p-2.5 rounded-2xl hover:bg-orange-50/70 border border-slate-100 hover:border-orange-200 transition group">
+                  <img src="extracted_images/product_09.png" alt="Kitchen Tools" class="w-14 h-14 object-contain rounded-xl bg-slate-50 p-1 group-hover:scale-105 transition" />
+                  <div>
+                    <h5 class="text-xs font-bold text-[#071F4F] group-hover:text-[#FF6900] transition">Kitchen Tools</h5>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Multipurpose slicers &amp; cutters</p>
+                  </div>
+                </a>
+                <!-- Cat 4 -->
+                <a href="products.html?cat=Home%20Living" class="flex items-center gap-3.5 p-2.5 rounded-2xl hover:bg-orange-50/70 border border-slate-100 hover:border-orange-200 transition group">
+                  <img src="extracted_images/product_12.png" alt="Home Living" class="w-14 h-14 object-contain rounded-xl bg-slate-50 p-1 group-hover:scale-105 transition" />
+                  <div>
+                    <h5 class="text-xs font-bold text-[#071F4F] group-hover:text-[#FF6900] transition">Home Living</h5>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Wall hooks, dispensers &amp; organizers</p>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+          <a href="products.html" class="text-[11px] 2xl:text-xs font-bold text-slate-700 hover:text-[#FF6900] uppercase tracking-wider whitespace-nowrap transition py-1 nav-hover-line">All Products</a>
+          <a href="manufacturing.html" class="text-[11px] 2xl:text-xs font-bold text-slate-700 hover:text-[#FF6900] uppercase tracking-wider whitespace-nowrap transition py-1 nav-hover-line">Manufacturing</a>
+          <a href="become-a-dealer.html" class="text-[11px] 2xl:text-xs font-bold text-slate-700 hover:text-[#FF6900] uppercase tracking-wider whitespace-nowrap transition py-1 nav-hover-line">Become a Dealer</a>
+          <a href="contact.html" class="text-[11px] 2xl:text-xs font-bold text-slate-700 hover:text-[#FF6900] uppercase tracking-wider whitespace-nowrap transition py-1 nav-hover-line">Contact Us</a>
+        </nav>
+
+        <!-- Right Action Elements -->
+        <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+          <!-- Instagram Icon Button -->
+          <a href="https://instagram.com/bhagya_industries1" target="_blank" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-orange-50 flex items-center justify-center text-slate-700 hover:text-[#FF6900] transition border border-slate-200/60" title="Instagram">
+            <i class="fa-brands fa-instagram text-sm"></i>
+          </a>
+
+          <!-- Quote Button with Notification Counter -->
+          <a href="cart.html" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#071F4F] font-bold text-xs transition border border-slate-200/80" title="View Quote Cart">
+            <i class="fa-solid fa-file-invoice text-sm text-[#071F4F]"></i>
+            <span class="hidden sm:inline font-heading font-bold">Quote</span>
+            <span id="navQuoteBadge" class="quote-badge absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-[#FF6900] text-white text-[10px] font-black flex items-center justify-center shadow-sm">0</span>
+          </a>
+
+          <!-- Mobile Hamburger Toggle Button -->
+          <button onclick="toggleMobileMenu()" class="xl:hidden w-10 h-10 rounded-xl bg-slate-100 text-[#071F4F] hover:bg-slate-200 flex items-center justify-center transition focus:outline-none" aria-label="Toggle Menu">
+            <i class="fa-solid fa-bars text-base"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden xl:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2.5 shadow-lg">
+      <div class="grid grid-cols-2 gap-2 pb-2 border-b border-slate-100">
+        <a href="index.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-50">Home</a>
+        <a href="about.html" class="px-3 py-2 rounded-lg text-xs font-bold text-[#FF6900] bg-orange-50">About Us</a>
+        <a href="categories.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-50">Categories</a>
+        <a href="products.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-50">All Products</a>
+        <a href="manufacturing.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-50">Manufacturing</a>
+        <a href="become-a-dealer.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-50">Become a Dealer</a>
+        <a href="contact.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-50">Contact Us</a>
+      </div>
+      <div class="flex items-center gap-2 pt-1">
+        <a href="https://wa.me/918758198212?text=Hello%20MOLDIFY" target="_blank" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs flex items-center justify-center gap-2">
+          <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
+        </a>
+        <a href="tel:+918758198212" class="px-4 py-2.5 rounded-xl bg-slate-100 text-[#071F4F] font-bold text-xs flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-phone text-xs"></i> Call
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow py-8 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Header Philosophy -->
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold text-brandOrange uppercase tracking-widest block mb-2">The MOLDIFY Standard</span>
+        <h1 class="text-3xl sm:text-5xl font-black font-heading text-brandNavy mb-4 leading-tight">
+          Designed for Everyday Living.
+        </h1>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          MOLDIFY is a premier Indian manufacturer of smart kitchenware, airtight pantry storage systems, bento lunch boxes, and contemporary home essentials. We merge modern aesthetic design with industrial-grade polymer engineering.
+        </p>
+      </div>
+
+      <!-- 4 Core Pillars Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+        
+        <div class="p-8 rounded-3xl bg-white border border-slate-200/80 text-center shadow-xs hover:shadow-md transition">
+          <div class="w-14 h-14 rounded-2xl bg-orange-100 text-brandOrange flex items-center justify-center mx-auto mb-5 text-xl">
+            <i class="fa-solid fa-shield-heart"></i>
+          </div>
+          <h3 class="text-lg font-bold text-brandNavy mb-2">100% Virgin Polymers</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Certified food-grade, BPA-free, and odorless raw materials engineered for daily, safe food contact.
+          </p>
+        </div>
+
+        <div class="p-8 rounded-3xl bg-white border border-slate-200/80 text-center shadow-xs hover:shadow-md transition">
+          <div class="w-14 h-14 rounded-2xl bg-blue-100 text-brandNavyLight flex items-center justify-center mx-auto mb-5 text-xl">
+            <i class="fa-solid fa-droplet-slash"></i>
+          </div>
+          <h3 class="text-lg font-bold text-brandNavy mb-2">Airtight Precision</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Engineered silicone gaskets and secure snap-lock lids that lock in freshness and block out moisture completely.
+          </p>
+        </div>
+
+        <div class="p-8 rounded-3xl bg-white border border-slate-200/80 text-center shadow-xs hover:shadow-md transition">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-5 text-xl">
+            <i class="fa-solid fa-industry"></i>
+          </div>
+          <h3 class="text-lg font-bold text-brandNavy mb-2">Direct Manufacturer</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Zero middlemen. You buy directly from our Gujarat factory floor with guaranteed wholesale pricing and margins.
+          </p>
+        </div>
+
+        <div class="p-8 rounded-3xl bg-white border border-slate-200/80 text-center shadow-xs hover:shadow-md transition">
+          <div class="w-14 h-14 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center mx-auto mb-5 text-xl">
+            <i class="fa-solid fa-truck-fast"></i>
+          </div>
+          <h3 class="text-lg font-bold text-brandNavy mb-2">Pan-India Dispatch</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Fast dispatches within 24–48 hours across all Indian states and Union Territories through top transport partners.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Factory Infrastructure Banner -->
+      <div class="bg-gradient-to-r from-brandNavy to-brandNavyDark text-white rounded-3xl p-8 sm:p-12 mb-16 relative overflow-hidden">
+        <div class="max-w-2xl relative z-10">
+          <span class="text-xs font-bold text-brandOrange uppercase tracking-widest block mb-2">Manufacturing Excellence</span>
+          <h2 class="text-2xl sm:text-3xl font-black font-heading mb-4">
+            State-of-the-Art Production Facility
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
+            Located in Gujarat's prominent industrial belt, our manufacturing plant operates modern high-tonnage injection molding machinery, clean-room assembly lines, and rigorous ISO-standard quality inspection stages.
+          </p>
+          <div class="grid grid-cols-3 gap-4 text-center sm:text-left pt-4 border-t border-white/10">
+            <div>
+              <div class="text-2xl sm:text-3xl font-black font-heading text-brandOrange">15+</div>
+              <div class="text-[11px] text-slate-400">Flagship Models</div>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-black font-heading text-brandOrange">24-48h</div>
+              <div class="text-[11px] text-slate-400">Dispatch Speed</div>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-black font-heading text-brandOrange">100%</div>
+              <div class="text-[11px] text-slate-400">Virgin Polymers</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA to contact & products -->
+      <div class="text-center">
+        <h3 class="text-xl font-bold font-heading text-brandNavy mb-3">Partner with MOLDIFY Today</h3>
+        <p class="text-xs text-slate-600 mb-6">Connect with our distribution team for master carton bulk rates, samples, and OEM white-labeling.</p>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a href="contact.html" class="px-6 py-3 rounded-full bg-brandNavy hover:bg-brandOrange text-white font-bold text-xs uppercase tracking-wider transition shadow-sm">
+            Contact Sales Team
+          </a>
+          <a href="https://wa.me/918758198212" target="_blank" class="px-6 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider transition flex items-center gap-2 shadow-sm">
+            <i class="fa-brands fa-whatsapp text-sm"></i>
+            <span>Chat on WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  
+    <!-- ============================================================== -->
+  <!-- FOOTER (EXACT MATCH TO REFERENCE DESIGN)                       -->
+  <!-- ============================================================== -->
+    <!-- ============================================================== -->
+  <!-- FOOTER (EXACT MATCH TO REFERENCE DESIGN)                       -->
+  <!-- ============================================================== -->
+    <!-- ============================================================== -->
+  <!-- FOOTER (EXACT MATCH TO REFERENCE DESIGN)                       -->
+  <!-- ============================================================== -->
+    <!-- ============================================================== -->
+  <!-- FOOTER (EXACT MATCH TO REFERENCE DESIGN)                       -->
+  <!-- ============================================================== -->
+  <footer class="bg-[#071F4F] text-white pt-14 pb-8 border-t-4 border-[#FF6900]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- 4 Columns Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-12">
+        
+        <!-- Column 1: Brand & Bio (4 cols) -->
+        <div class="lg:col-span-4">
+          <!-- Logo Card -->
+          <div class="inline-block bg-white rounded-2xl p-2.5 mb-5 shadow-sm">
+            <img src="moldify_logo.jpg" alt="MOLDIFY" class="h-10 w-auto object-contain" />
+          </div>
+
+          <p class="text-xs text-slate-300 leading-relaxed mb-6 max-w-sm">
+            MOLDIFY is an Indian kitchenware manufacturing, wholesale, trading, and retail supply brand delivering practical storage containers, lunch boxes, spice organizers, and everyday home essentials across India.
+          </p>
+
+          <!-- Buttons -->
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <a href="https://wa.me/918758198212?text=Hello%20MOLDIFY,%20I%20am%20interested%20in%20kitchenware%20products." target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition shadow-sm">
+                <i class="fa-brands fa-whatsapp text-sm"></i>
+                <span>WhatsApp</span>
+              </a>
+
+              <a href="https://instagram.com/bhagya_industries1" target="_blank" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white font-medium text-xs transition border border-white/10">
+                <i class="fa-brands fa-instagram text-sm text-[#FF6900]"></i>
+                <span>@bhagya_industries1</span>
+              </a>
+            </div>
+
+            <div>
+              <a href="tel:+918758198212" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs transition border border-white/10">
+                <i class="fa-solid fa-phone text-xs text-[#FF6900]"></i>
+                <span>Call Now</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2: Company Links (2 cols) -->
+        <div class="lg:col-span-2">
+          <h4 class="font-heading font-extrabold text-white text-sm tracking-wide mb-1">Company Links</h4>
+          <span class="w-8 h-0.5 bg-[#FF6900] block mb-4 rounded-full"></span>
+
+          <ul class="space-y-2.5 text-xs text-slate-300">
+            <li><a href="index.html" class="hover:text-[#FF6900] transition">Home</a></li>
+            <li><a href="about.html" class="hover:text-[#FF6900] transition">About MOLDIFY</a></li>
+            <li><a href="categories.html" class="hover:text-[#FF6900] transition">Categories</a></li>
+            <li><a href="products.html" class="hover:text-[#FF6900] transition">All Products</a></li>
+            <li><a href="manufacturing.html" class="hover:text-[#FF6900] transition">Manufacturing</a></li>
+            <li><a href="become-a-dealer.html" class="hover:text-[#FF6900] transition">Become a Dealer</a></li>
+            <li><a href="contact.html" class="hover:text-[#FF6900] transition">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Product Categories (3 cols) -->
+        <div class="lg:col-span-3">
+          <h4 class="font-heading font-extrabold text-white text-sm tracking-wide mb-1">Product Categories</h4>
+          <span class="w-8 h-0.5 bg-[#FF6900] block mb-4 rounded-full"></span>
+
+          <ul class="space-y-2.5 text-xs text-slate-300">
+            <li><a href="products.html?cat=Kitchen%20Storage" class="hover:text-[#FF6900] transition">Kitchen Storage</a></li>
+            <li><a href="products.html?cat=Lunch%20Boxes" class="hover:text-[#FF6900] transition">Lunch Boxes &amp; Food Containers</a></li>
+            <li><a href="products.html?cat=Lunch%20Boxes" class="hover:text-[#FF6900] transition">Drinkware &amp; Tumblers</a></li>
+            <li><a href="products.html?cat=Kitchen%20Storage" class="hover:text-[#FF6900] transition">Dry Fruit &amp; Storage Jars</a></li>
+            <li><a href="products.html?cat=Kitchen%20Storage" class="hover:text-[#FF6900] transition">Spice &amp; Masala Storage</a></li>
+            <li><a href="products.html?cat=Kitchen%20Tools" class="hover:text-[#FF6900] transition">Kitchen Accessories</a></li>
+            <li><a href="products.html?cat=Home%20Living" class="hover:text-[#FF6900] transition">Home Organization</a></li>
+            <li><a href="products.html?cat=Home%20Living" class="hover:text-[#FF6900] transition">Bathroom &amp; Home Utility</a></li>
+            <li><a href="products.html?cat=Home%20Living" class="hover:text-[#FF6900] transition">Home &amp; Lifestyle</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Contact & Location (3 cols) -->
+        <div class="lg:col-span-3">
+          <h4 class="font-heading font-extrabold text-white text-sm tracking-wide mb-1">Contact &amp; Location</h4>
+          <span class="w-8 h-0.5 bg-[#FF6900] block mb-4 rounded-full"></span>
+
+          <div class="space-y-4 text-xs">
+            <div>
+              <span class="block text-slate-400 font-medium">Phone / WhatsApp:</span>
+              <a href="tel:+918758198212" class="text-sm font-bold text-[#FF6900] hover:underline block mt-0.5 font-heading">
+                +91 8758198212
+              </a>
+            </div>
+
+            <div>
+              <span class="block text-slate-400 font-medium">Instagram:</span>
+              <a href="https://instagram.com/bhagya_industries1" target="_blank" class="text-xs font-semibold text-slate-200 hover:text-[#FF6900] block mt-0.5">
+                @bhagya_industries1
+              </a>
+            </div>
+
+            <!-- Official Google Maps Location Card -->
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-4 shadow-sm backdrop-blur-sm">
+              <div class="flex items-center gap-2 text-xs font-bold text-white mb-1">
+                <i class="fa-solid fa-location-dot text-[#FF6900]"></i>
+                <span>Official Google Maps Location</span>
+              </div>
+              <p class="text-[11px] text-slate-400 mb-3 leading-relaxed">
+                Verified Location Pin &bull; 22.2343&deg; N, 70.7979&deg; E
+              </p>
+              <a href="https://maps.google.com/?q=22.2343,70.7979" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-[#FF6900] hover:bg-[#E85E00] text-white font-heading font-extrabold text-xs uppercase tracking-wider transition shadow-sm hover:shadow flex items-center justify-center gap-2">
+                <i class="fa-solid fa-location-arrow text-xs"></i>
+                <span>Get Directions</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Copyright Strip -->
+      <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
+        <p>&copy; 2026 MOLDIFY. All rights reserved. Precision kitchenware &amp; everyday living solutions.</p>
+        <p>Kitchenware Manufacturing &amp; Wholesale Supply &middot; Pan-India Dispatch</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <div id="moldifyToast" class="fixed bottom-6 right-6 z-50 hidden px-4 py-3 rounded-xl bg-brandNavy text-white text-xs font-semibold shadow-2xl flex items-center gap-2 transition-all">
+    <i class="fa-solid fa-check-circle text-brandOrange"></i>
+    <span id="toastMessage">Action completed</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
